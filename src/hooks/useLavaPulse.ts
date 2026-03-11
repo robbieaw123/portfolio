@@ -16,6 +16,12 @@ export function useLavaPulse(containerRef: React.RefObject<HTMLDivElement | null
 
         containerRef.current.appendChild(pulse);
 
+        pulse.getBoundingClientRect();
+
+        requestAnimationFrame(() => {
+            pulse.classList.add("lava-pulse--active");
+        });
+
         pulse.addEventListener("animationend", () => {
             pulse.remove();
         }, {once: true});

@@ -2,10 +2,17 @@ import React from "react";
 import "./HeroContent.css";
 import cv from "../../assets/williams_robert_CV.pdf";
 
+const isTouchDevice = () => window.matchMedia("(pointer: coarse)").matches;
+
 function DelayedLink({href, children}: {href: string; children: React.ReactNode}){
     const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
         if(!href) return;
         e.preventDefault();
+
+        if(isTouchDevice()){
+            window.open(href, "_blank", "noreferrer");
+            return;
+        }
 
         const el = e.currentTarget;
         el.style.transition = "opacity 0.3s ease";
